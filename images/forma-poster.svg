@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 92 940 650" width="1200" height="830" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECEBE6"/>
+      <stop offset="100%" stop-color="#DCDAD3"/>
+    </linearGradient>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9F5"/>
+      <stop offset="100%" stop-color="#EFECE4"/>
+    </linearGradient>
+    <filter id="frameShadow" x="-15%" y="-10%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#0D0D0F" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0D0D0F" flood-opacity="0.12"/>
+    </filter>
+    <clipPath id="posterLeftClip">
+      <rect x="190" y="138" width="380" height="538"/>
+    </clipPath>
+    <clipPath id="posterRightClip">
+      <rect x="630" y="138" width="380" height="538"/>
+    </clipPath>
+  </defs>
+
+  <!-- Gallery Wall -->
+  <rect width="1200" height="900" fill="url(#wallGrad)"/>
+
+  <!-- Subtle gallery wainscot & floor shadow -->
+  <line x1="0" y1="770" x2="1200" y2="770" stroke="#0D0D0F" stroke-opacity="0.06" stroke-width="1"/>
+  <rect x="0" y="770" width="1200" height="130" fill="#D5D3CC" opacity="0.45"/>
+
+  <!-- Subtle architectural gallery lighting gradient -->
+  <radialGradient id="spot" cx="50%" cy="22%" r="65%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="900" fill="url(#spot)"/>
+
+  <!-- LEFT FRAME: Exhibition Poster 01 -->
+  <g filter="url(#frameShadow)">
+    <rect x="174" y="122" width="412" height="570" fill="#121214"/>
+    <rect x="190" y="138" width="380" height="538" fill="url(#paperGrad)"/>
+  </g>
+
+  <g clip-path="url(#posterLeftClip)">
+    <!-- Fine Swiss grid lines -->
+    <g stroke="#0D0D0F" stroke-opacity="0.07" stroke-width="1">
+      <line x1="253" y1="138" x2="253" y2="676"/>
+      <line x1="316" y1="138" x2="316" y2="676"/>
+      <line x1="380" y1="138" x2="380" y2="676"/>
+      <line x1="443" y1="138" x2="443" y2="676"/>
+      <line x1="506" y1="138" x2="506" y2="676"/>
+      <line x1="190" y1="228" x2="570" y2="228"/>
+      <line x1="190" y1="318" x2="570" y2="318"/>
+      <line x1="190" y1="408" x2="570" y2="408"/>
+      <line x1="190" y1="498" x2="570" y2="498"/>
+      <line x1="190" y1="588" x2="570" y2="588"/>
+    </g>
+
+    <!-- Bold modernist vermilion circle & ink plane -->
+    <circle cx="380" cy="408" r="148" fill="#D63F2E"/>
+    <rect x="190" y="408" width="190" height="268" fill="#0D0D0F"/>
+    <circle cx="380" cy="408" r="68" fill="#FAF9F5"/>
+
+    <!-- Top Swiss metadata -->
+    <text x="212" y="168" fill="#0D0D0F" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">FORMA GALLERY — EXHIBITION 04</text>
+    <text x="548" y="168" fill="#0D0D0F" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" letter-spacing="1.4" text-anchor="end">2024</text>
+    <line x1="212" y1="178" x2="548" y2="178" stroke="#0D0D0F" stroke-width="1"/>
+
+    <!-- Monumental Poster Headline -->
+    <text x="208" y="294" fill="#0D0D0F" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-4">FOR</text>
+    <text x="208" y="370" fill="#0D0D0F" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-4">MA</text>
+
+    <!-- Lower contrast typography -->
+    <text x="212" y="544" fill="#FAF9F5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">FORM &amp;</text>
+    <text x="212" y="560" fill="#FAF9F5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">COUNTER</text>
+    <text x="212" y="576" fill="#FAF9F5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">FORM</text>
+
+    <text x="212" y="646" fill="#FAF9F5" opacity="0.72" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="1.4">OCT 12 — DEC 28 · HALL B</text>
+    <text x="548" y="646" fill="#0D0D0F" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.4" text-anchor="end">NO. 01</text>
+  </g>
+
+  <!-- RIGHT FRAME: Exhibition Poster 02 -->
+  <g filter="url(#frameShadow)">
+    <rect x="614" y="122" width="412" height="570" fill="#121214"/>
+    <rect x="630" y="138" width="380" height="538" fill="#101012"/>
+  </g>
+
+  <g clip-path="url(#posterRightClip)">
+    <!-- Stark vertical rhythm bars -->
+    <rect x="630" y="138" width="95" height="538" fill="#D63F2E"/>
+    <rect x="725" y="138" width="95" height="320" fill="#FAF9F5"/>
+    <rect x="820" y="458" width="190" height="218" fill="#FAF9F5"/>
+    <circle cx="915" cy="298" r="76" fill="#FAF9F5"/>
+    <rect x="915" y="222" width="95" height="152" fill="#D63F2E"/>
+
+    <!-- Top Swiss metadata -->
+    <text x="652" y="168" fill="#101012" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">SWISS GRID</text>
+    <text x="988" y="168" fill="#FAF9F5" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" letter-spacing="1.4" text-anchor="end">VOL. IV</text>
+
+    <!-- Vertical monumental lettering -->
+    <text x="772" y="200" fill="#101012" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-3" transform="rotate(90 772 200)">TYPE</text>
+
+    <!-- Geometric detail caption -->
+    <text x="842" y="516" fill="#101012" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-1.8">04.</text>
+    <line x1="842" y1="532" x2="988" y2="532" stroke="#101012" stroke-width="1"/>
+    <text x="842" y="554" fill="#101012" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">SYMPOSIUM ON</text>
+    <text x="842" y="570" fill="#101012" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">CONTEMPORARY</text>
+    <text x="842" y="586" fill="#101012" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">TYPOGRAPHY</text>
+
+    <text x="652" y="646" fill="#FAF9F5" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">SILK-SCREEN</text>
+    <text x="988" y="646" fill="#101012" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.4" text-anchor="end">NO. 02</text>
+  </g>
+</svg>
