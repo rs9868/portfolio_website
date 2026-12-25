@@ -815,15 +815,23 @@
   }
 
   // -------------------------------------------------------------------------
-  // HERO FANNED 3D CARD DECK
+  // HERO INTERACTIVE SPECIMEN DECK
   // -------------------------------------------------------------------------
   function initHeroDeck() {
     const deck = document.getElementById('hero-deck');
+    const plateCounter = document.getElementById('hero-plate-counter');
+    const plateTitle = document.getElementById('hero-plate-title');
+    const plateMeta = document.getElementById('hero-plate-meta');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    const openBtn = document.getElementById('hero-open-plate');
     if (!deck) return;
 
     const featured = FEATURED_PROJECTS.slice(0, 5);
+    let activePlate = 0;
+
     deck.innerHTML = featured.map((p, i) => `
-      <div class="deck-card" data-pos="${i}" data-project-id="${p.id}" role="button" tabindex="0" aria-label="Open project gallery: ${p.title}">
+      <div class="deck-card" data-index="${i}" data-project-id="${p.id}" role="button" tabindex="0" aria-label="Specimen plate ${i + 1}: ${p.title}">
         <img src="${p.image}" alt="${p.title} — ${p.subtitle}">
         <div class="deck-card__label">
           <span>${p.title}</span>
@@ -832,26 +840,70 @@
       </div>
     `).join('');
 
-    deck.querySelectorAll('.deck-card').forEach((card) => {
-      const open = () => openCaseModal(card.dataset.projectId);
-      card.addEventListener('click', open);
+    const cards = Array.from(deck.querySelectorAll('.deck-card'));
+
+    function renderDeck() {
+      const len = featured.length;
+      cards.forEach((card, i) => {
+        let diff = i - activePlate;
+        if (diff > len / 2) diff -= len;
+        if (diff < -len / 2) diff += len;
+        card.dataset.offset = String(diff);
+      });
+
+      const current = featured[activePlate];
+      if (plateCounter) plateCounter.textContent = `PLATE 0${activePlate + 1} / 0${len}`;
+      if (plateTitle) plateTitle.textContent = current.title;
+      if (plateMeta) plateMeta.textContent = `${current.category.toUpperCase()} · ${current.year}`;
+    }
+
+    cards.forEach((card, i) => {
+      const handleSelect = () => {
+        if (i !== activePlate) {
+          activePlate = i;
+          renderDeck();
+        } else {
+          openCaseModal(card.dataset.projectId);
+        }
+      };
+      card.addEventListener('click', handleSelect);
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          open();
+          handleSelect();
         }
       });
     });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        activePlate = (activePlate - 1 + featured.length) % featured.length;
+        renderDeck();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        activePlate = (activePlate + 1) % featured.length;
+        renderDeck();
+      });
+    }
+    if (openBtn) {
+      openBtn.addEventListener('click', () => {
+        openCaseModal(featured[activePlate].id);
+      });
+    }
 
     const hero = document.querySelector('.hero');
     if (hero && window.matchMedia('(pointer: fine)').matches) {
       hero.addEventListener('pointermove', (e) => {
         const rect = hero.getBoundingClientRect();
-        const x = (e.clientX / rect.width - 0.5) * 14;
-        const y = (e.clientY / rect.height - 0.5) * 10;
+        const x = (e.clientX / rect.width - 0.5) * 12;
+        const y = (e.clientY / rect.height - 0.5) * 8;
         deck.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       }, { passive: true });
     }
+
+    renderDeck();
   }
 
   // -------------------------------------------------------------------------
