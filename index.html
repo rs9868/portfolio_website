@@ -97,47 +97,112 @@
   </div>
 
   <main id="main">
-    <!-- SECTION 1: HERO STAGE (Fanned 3D Card Deck + Architectural Type) -->
+    <!-- SECTION 1: HERO STAGE (Swiss-Editorial Split Spread + Interactive Specimen Deck) -->
     <section class="hero" id="top" aria-label="Introduction">
-      <!-- Precision print registration marks -->
+      <!-- Precision print registration crop marks & hairline studio grid -->
+      <div class="hero__grid-lines" aria-hidden="true"></div>
       <div class="reg-mark reg-mark--tl" aria-hidden="true"></div>
       <div class="reg-mark reg-mark--tr" aria-hidden="true"></div>
       <div class="reg-mark reg-mark--bl" aria-hidden="true"></div>
       <div class="reg-mark reg-mark--br" aria-hidden="true"></div>
 
+      <!-- Top Editorial Folio Bar -->
       <div class="hero__meta-bar">
         <div class="hero__meta-left">
-          <span class="mono-tag">GRAPHIC DESIGNER · NEW DELHI, INDIA</span>
-          <span class="mono-dim">4 YEARS EXPERIENCE</span>
+          <span class="mono-tag">FOLIO NO. 04 — RIYA SHARMA</span>
+          <span class="mono-dim">NEW DELHI, INDIA · 28.6139° N</span>
         </div>
+
+        <div class="hero__swatches" aria-hidden="true" title="Studio Press Calibration">
+          <span class="hero__swatch" style="background:#0D0D0F"></span>
+          <span class="hero__swatch" style="background:#D63F2E"></span>
+          <span class="hero__swatch" style="background:#D4AF37"></span>
+          <span class="hero__swatch" style="background:#E8E6DF"></span>
+          <span class="mono-dim">PANTONE 1795 U</span>
+        </div>
+
         <div class="hero__meta-right">
-          <span class="mono-tag">BEHANCE ARCHIVE</span>
-          <span class="mono-dim">38 PUBLISHED WORKS</span>
+          <span class="hero__availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono-tag">AVAILABLE FOR FREELANCE</span>
+          </span>
+          <span class="mono-dim">4 YRS PRACTICE · 38 WORKS</span>
         </div>
       </div>
 
-      <!-- Central Fanned 3D Portfolio Deck -->
-      <div class="hero__stage">
-        <div class="hero__deck" id="hero-deck" aria-label="Featured works preview deck">
-          <!-- Cards populated via JS from project data for single source of truth -->
-        </div>
+      <!-- Main Split Editorial Spread -->
+      <div class="hero__spread">
+        <!-- Left: Typographic Authority & Positioning -->
+        <div class="hero__copy">
+          <div class="hero__eyebrow">
+            <span class="mono-num">[ 00 ]</span>
+            <span class="mono-tag">INDEPENDENT GRAPHIC DESIGNER</span>
+          </div>
 
-        <div class="hero__title-wrap">
-          <p class="hero__kicker">
-            <span class="hero__kicker-serif">Riya Sharma — Graphic Designer</span>
-            <span class="hero__kicker-sep">—</span>
-            <span class="mono-tag">BRAND · PACKAGING · CAMPAIGNS</span>
-          </p>
-          <h1 class="hero__wordmark" aria-label="Riya Sharma — Graphic Designer">
-            RIYA<span class="accent-dot">.</span>
+          <h1 class="hero__headline" aria-label="Riya Sharma — Graphic Designer crafting visual identities">
+            <span class="hero__line hero__line--grotesque">RIYA</span>
+            <span class="hero__line hero__line--serif"><em>shapes visual</em></span>
+            <span class="hero__line hero__line--grotesque">IDENTITIES<span class="accent-dot">.</span></span>
           </h1>
+
+          <p class="hero__statement">
+            Four years of crafting distinctive brand marks, tactile packaging, storefront signage, and visual campaigns for jewelry, hospitality, fragrance, and fashion brands.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#work" class="hero__btn hero__btn--primary">
+              <span>EXPLORE ARCHIVE (38)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact" class="hero__btn hero__btn--ghost">
+              <span>START A PROJECT</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="hero__disciplines" aria-label="Core disciplines">
+            <span class="hero__disc-item">BRAND IDENTITY</span>
+            <span class="hero__disc-sep">/</span>
+            <span class="hero__disc-item">PACKAGING</span>
+            <span class="hero__disc-sep">/</span>
+            <span class="hero__disc-item">SIGNAGE</span>
+            <span class="hero__disc-sep">/</span>
+            <span class="hero__disc-item">CAMPAIGNS</span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive 3D Specimen Stage -->
+        <div class="hero__visual">
+          <div class="hero__stage-frame">
+            <div class="hero__stage-top">
+              <span class="mono-dim" id="hero-plate-counter">PLATE 01 / 05</span>
+              <span class="mono-dim">CLICK TO INSPECT</span>
+            </div>
+
+            <div class="hero__deck" id="hero-deck" aria-label="Featured works preview deck">
+              <!-- Cards populated via JS from FEATURED_PROJECTS -->
+            </div>
+
+            <div class="hero__stage-foot">
+              <div class="hero__plate-info">
+                <span class="hero__plate-title" id="hero-plate-title">Khanna Gems</span>
+                <span class="mono-dim" id="hero-plate-meta">BRANDING · 2025</span>
+              </div>
+              <div class="hero__plate-controls">
+                <button class="hero__plate-btn" id="hero-prev" type="button" aria-label="Previous featured plate">←</button>
+                <button class="hero__plate-btn" id="hero-next" type="button" aria-label="Next featured plate">→</button>
+                <button class="hero__plate-open" id="hero-open-plate" type="button">OPEN ↗</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
+      <!-- Bottom Scroll & Anchor Bar -->
       <div class="hero__bottom">
-        <p class="hero__statement">
-          Crafting distinct brand identities, tactile packaging, storefront signage, and visual campaigns for hospitality, fashion, fragrance, and F&amp;B brands.
-        </p>
+        <div class="hero__bottom-left">
+          <span class="mono-dim">BEHANCE.NET/RIYASHARMA134</span>
+        </div>
 
         <a href="#leporello" class="hero__scroll-cue" aria-label="Scroll down to unfold archive">
           <span class="mono-bracket">[</span>
@@ -146,9 +211,8 @@
           <span class="mono-bracket">]</span>
         </a>
 
-        <div class="hero__availability">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="mono-tag">AVAILABLE FOR FREELANCE</span>
+        <div class="hero__bottom-right">
+          <span class="mono-dim live-clock" data-clock>GMT+5:30 · New Delhi, IN</span>
         </div>
       </div>
     </section>
